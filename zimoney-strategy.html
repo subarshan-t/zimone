@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZiMoney — Product Growth Blueprint 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #07090f;
+  --s1:        #0b0e19;
+  --s2:        #10141f;
+  --s3:        #161c2c;
+  --gold:      #c8922a;
+  --gold-lt:   rgba(200,146,42,0.13);
+  --gold-bd:   rgba(200,146,42,0.28);
+  --teal:      #1d9e90;
+  --teal-lt:   rgba(29,158,144,0.12);
+  --rose:      #c85a5a;
+  --rose-lt:   rgba(200,90,90,0.1);
+  --text:      #c8cedf;
+  --text-b:    #e8eaf4;
+  --dim:       #6b728f;
+  --muted:     #2e3450;
+  --border:    rgba(255,255,255,0.065);
+  --r:         10px;
+  --r-sm:      6px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:15px;
+  line-height:1.65;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+/* ─── GRAIN ─────────────────────────────── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:1;
+}
+
+/* ─── TOPBAR ─────────────────────────────── */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:52px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 28px;
+  background:rgba(7,9,15,0.92);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.topbar-brand{
+  font-family:'Playfair Display',serif;
+  font-size:0.95rem;
+  color:var(--gold);
+  letter-spacing:0.01em;
+  white-space:nowrap;
+}
+.topbar-meta{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.62rem;
+  color:var(--muted);
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  border:1px solid var(--border);
+  padding:3px 10px;
+  border-radius:20px;
+  white-space:nowrap;
+}
+
+/* ─── TAB BAR ────────────────────────────── */
+.tabbar{
+  position:fixed;top:52px;left:0;right:0;z-index:199;
+  background:rgba(7,9,15,0.95);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.tabbar::-webkit-scrollbar{display:none}
+.tabbar-inner{
+  display:flex;
+  min-width:max-content;
+  padding:0 28px;
+}
+.tab-btn{
+  background:none;border:none;cursor:pointer;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.65rem;
+  font-weight:500;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--dim);
+  padding:14px 20px;
+  position:relative;
+  transition:color 0.2s;
+  white-space:nowrap;
+}
+.tab-btn::after{
+  content:'';
+  position:absolute;bottom:-1px;left:0;right:0;
+  height:2px;
+  background:var(--gold);
+  transform:scaleX(0);
+  transition:transform 0.25s ease;
+  transform-origin:left;
+}
+.tab-btn.active{color:var(--gold);}
+.tab-btn.active::after{transform:scaleX(1);}
+.tab-btn:hover:not(.active){color:var(--text);}
+
+/* ─── PANELS ─────────────────────────────── */
+.panel{
+  display:none;
+  padding-top:110px;
+  min-height:100vh;
+  position:relative;z-index:1;
+  animation:fadePanel 0.35s ease forwards;
+}
+.panel.active{display:block;}
+
+@keyframes fadePanel{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ─── LAYOUT ─────────────────────────────── */
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px;}
+.pad{padding:72px 0;}
+.pad-sm{padding:48px 0;}
+
+/* ─── SECTION HEADER ─────────────────────── */
+.s-eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.62rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--gold);
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:20px;
+}
+.s-eyebrow::before{content:'';width:28px;height:1px;background:var(--gold);}
+
+.s-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,5vw,3.4rem);
+  line-height:1.08;
+  letter-spacing:-0.01em;
+  color:var(--text-b);
+  margin-bottom:20px;
+}
+.s-title i{font-style:italic;color:var(--gold);}
+
+.s-lead{
+  font-size:1rem;
+  color:var(--dim);
+  max-width:640px;
+  line-height:1.8;
+}
+
+hr.rule{border:none;border-top:1px solid var(--border);margin:56px 0;}
+
+/* ─── PANEL HERO ─────────────────────────── */
+.panel-hero{
+  padding:64px 0 48px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:56px;
+  position:relative;overflow:hidden;
+}
+.panel-hero-orb{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(100px);
+  pointer-events:none;
+}
+.orb-gold{width:500px;height:500px;background:radial-gradient(circle,rgba(200,146,42,0.09),transparent 70%);top:-200px;right:-100px;}
+.orb-teal{width:350px;height:350px;background:radial-gradient(circle,rgba(29,158,144,0.07),transparent 70%);bottom:-150px;left:-50px;}
+
+/* ─── STAT ROW ───────────────────────────── */
+.stat-row{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  overflow:hidden;
+  margin-top:48px;
+}
+.stat-cell{
+  background:var(--s1);
+  padding:28px 24px;
+}
+.stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:2.2rem;
+  color:var(--text-b);
+  line-height:1;
+  margin-bottom:6px;
+}
+.stat-num span{color:var(--gold);}
+.stat-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.6rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--dim);
+  line-height:1.5;
+}
+
+/* ─── GRID CARDS ─────────────────────────── */
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:16px;
+}
+
+.card{
+  background:var(--s1);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:28px 24px;
+  position:relative;
+  transition:border-color 0.25s,transform 0.25s;
+}
+.card:hover{border-color:var(--gold-bd);transform:translateY(-2px);}
+
+.card-top{height:2px;background:var(--muted);border-radius:2px 2px 0 0;position:absolute;top:-1px;left:-1px;right:-1px;}
+.card-top.teal{background:var(--teal);}
+.card-top.gold{background:var(--gold);}
+.card-top.rose{background:var(--rose);}
+
+.card-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--dim);
+  margin-bottom:10px;
+}
+.card-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.05rem;color:var(--text-b);
+  margin-bottom:10px;line-height:1.3;
+}
+.card-body{font-size:0.85rem;color:var(--dim);line-height:1.7;}
+
+/* ─── COMPETITOR TABLE ───────────────────── */
+.comp-table{
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  overflow:hidden;
+  width:100%;
+  margin-top:8px;
+}
+.comp-head{
+  display:grid;
+  grid-template-columns:130px 1fr 1fr 1fr;
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
+}
+.comp-row{
+  display:grid;
+  grid-template-columns:130px 1fr 1fr 1fr;
+  border-bottom:1px solid var(--border);
+  background:var(--s1);
+  transition:background 0.2s;
+}
+.comp-row:last-child{border-bottom:none;}
+.comp-row:hover{background:var(--s2);}
+
+.ch,.cd{padding:16px 18px;font-size:0.82rem;border-right:1px solid var(--border);}
+.ch:last-child,.cd:last-child{border-right:none;}
+
+.ch{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.58rem;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--muted);
+}
+.cd{color:var(--dim);line-height:1.6;}
+.cd-name{font-weight:700;color:var(--text-b);display:block;margin-bottom:4px;font-size:0.88rem;}
+.cd-tag{
+  display:inline-block;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.55rem;letter-spacing:0.08em;
+  text-transform:uppercase;
+  padding:2px 8px;border-radius:20px;
+}
+.tag-a{background:rgba(29,158,144,0.12);color:var(--teal);}
+.tag-b{background:rgba(200,146,42,0.1);color:var(--gold);}
+.tag-c{background:rgba(200,90,90,0.1);color:var(--rose);}
+
+.cd ul{list-style:none;padding:0;}
+.cd ul li{padding:3px 0;display:flex;gap:8px;align-items:flex-start;}
+.cd ul li::before{content:'—';color:var(--muted);font-size:0.75rem;flex-shrink:0;margin-top:2px;}
+
+/* ─── CORRIDOR GRID ──────────────────────── */
+.corridor-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:12px;
+  margin-top:8px;
+}
+.corridor-card{
+  background:var(--s1);
+  border:1px solid var(--border);
+  border-radius:var(--r-sm);
+  padding:20px 18px;
+  transition:border-color 0.2s;
+}
+.corridor-card:hover{border-color:var(--gold-bd);}
+.corr-name{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;color:var(--text-b);
+  margin-bottom:8px;
+}
+.corr-detail{font-size:0.78rem;color:var(--dim);line-height:1.6;}
+.corr-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.corr-tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.56rem;letter-spacing:0.06em;text-transform:uppercase;
+  padding:3px 8px;border-radius:20px;
+  border:1px solid var(--border);color:var(--muted);
+}
+.corr-tag.live{border-color:rgba(29,158,144,0.3);color:var(--teal);}
+.corr-tag.priority{border-color:rgba(200,146,42,0.3);color:var(--gold);}
+
+/* ─── BETS ───────────────────────────────── */
+.bet{
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  background:var(--s1);
+  padding:40px 36px;
+  margin-bottom:16px;
+  transition:border-color 0.25s;
+  position:relative;overflow:hidden;
+}
+.bet::before{
+  content:'';
+  position:absolute;top:0;left:0;bottom:0;
+  width:3px;
+  background:var(--muted);
+  transition:background 0.3s;
+}
+.bet:hover{border-color:var(--gold-bd);}
+.bet:hover::before{background:var(--gold);}
+
+.bet-header{display:flex;align-items:flex-start;gap:24px;margin-bottom:24px;}
+.bet-number{
+  font-family:'Playfair Display',serif;
+  font-size:3rem;color:var(--muted);
+  line-height:1;flex-shrink:0;
+  opacity:0.5;
+  min-width:48px;
+}
+.bet-title-block{}
+.bet-eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:8px;
+}
+.bet-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.45rem;line-height:1.2;
+  color:var(--text-b);
+}
+
+.bet-body{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:24px;
+}
+.bet-insight-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--dim);margin-bottom:10px;
+}
+.bet-insight-text{font-size:0.87rem;color:var(--dim);line-height:1.75;}
+
+.bet-play{
+  background:var(--gold-lt);
+  border-left:2px solid var(--gold);
+  border-radius:0 var(--r-sm) var(--r-sm) 0;
+  padding:18px 20px;
+}
+.bet-play-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:10px;
+}
+.bet-play-text{font-size:0.87rem;color:var(--dim);line-height:1.75;}
+.bet-play-text strong{color:var(--gold);}
+
+.bet-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
+.bet-tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.58rem;letter-spacing:0.07em;text-transform:uppercase;
+  padding:4px 10px;border-radius:20px;
+  border:1px solid var(--border);color:var(--dim);
+}
+
+/* ─── ROADMAP ────────────────────────────── */
+.phase-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.phase{
+  border-radius:var(--r);
+  padding:32px 28px;
+  position:relative;overflow:hidden;
+  transition:transform 0.25s;
+}
+.phase:hover{transform:translateY(-3px);}
+.phase-1{background:var(--teal-lt);border:1px solid rgba(29,158,144,0.2);}
+.phase-2{background:var(--gold-lt);border:1px solid var(--gold-bd);}
+.phase-3{background:var(--rose-lt);border:1px solid rgba(200,90,90,0.2);}
+
+.ph-badge{
+  display:inline-block;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;
+  padding:4px 10px;border-radius:20px;margin-bottom:14px;
+}
+.phase-1 .ph-badge{background:rgba(29,158,144,0.15);color:var(--teal);}
+.phase-2 .ph-badge{background:rgba(200,146,42,0.12);color:var(--gold);}
+.phase-3 .ph-badge{background:rgba(200,90,90,0.1);color:var(--rose);}
+
+.ph-time{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.65rem;color:var(--dim);margin-bottom:8px;
+}
+.ph-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;color:var(--text-b);margin-bottom:8px;line-height:1.2;
+}
+.ph-goal{font-size:0.82rem;color:var(--dim);margin-bottom:24px;line-height:1.6;}
+
+.ph-items{list-style:none;}
+.ph-item{
+  display:flex;gap:12px;padding:11px 0;
+  border-bottom:1px solid var(--border);
+  font-size:0.82rem;color:var(--dim);line-height:1.5;
+}
+.ph-item:last-of-type{border-bottom:none;}
+.ph-dot{
+  width:5px;height:5px;border-radius:50%;
+  margin-top:7px;flex-shrink:0;
+}
+.phase-1 .ph-dot{background:var(--teal);}
+.phase-2 .ph-dot{background:var(--gold);}
+.phase-3 .ph-dot{background:var(--rose);}
+
+.ph-metrics{
+  margin-top:20px;padding-top:18px;
+  border-top:1px solid var(--border);
+}
+.ph-metrics-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--dim);margin-bottom:8px;
+}
+.ph-pills{display:flex;flex-wrap:wrap;gap:6px;}
+.ph-pill{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.58rem;letter-spacing:0.05em;
+  padding:3px 9px;border-radius:20px;
+  border:1px solid var(--border);color:var(--dim);
+}
+
+/* ─── GOVERNANCE ─────────────────────────── */
+.govern-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+}
+.govern-card{
+  background:var(--s2);
+  border:1px solid var(--border);
+  border-radius:var(--r-sm);
+  padding:22px 20px;
+}
+.govern-title{
+  font-size:0.88rem;font-weight:600;
+  color:var(--text-b);margin-bottom:6px;
+}
+.govern-body{font-size:0.8rem;color:var(--dim);line-height:1.65;}
+
+/* ─── B2B LAYOUT ─────────────────────────── */
+.b2b-grid{
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  gap:40px;align-items:start;
+}
+.seg-list{display:flex;flex-direction:column;gap:2px;}
+.seg{
+  display:flex;gap:16px;
+  padding:18px 0;
+  border-bottom:1px solid var(--border);
+  align-items:flex-start;
+}
+.seg:last-child{border-bottom:none;}
+.seg-icon{
+  width:36px;height:36px;border-radius:var(--r-sm);
+  background:var(--s2);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  font-family:'Playfair Display',serif;
+  font-size:0.9rem;color:var(--gold);font-style:italic;
+}
+.seg-name{font-size:0.88rem;font-weight:600;color:var(--text-b);margin-bottom:4px;}
+.seg-desc{font-size:0.8rem;color:var(--dim);line-height:1.6;}
+
+.b2b-roadmap-card{
+  background:var(--s1);border:1px solid var(--border);
+  border-radius:var(--r);padding:32px 28px;
+}
+.b2b-step{
+  display:flex;gap:18px;padding:18px 0;
+  border-bottom:1px solid var(--border);
+}
+.b2b-step:last-child{border-bottom:none;}
+.b2b-step-n{
+  font-family:'Playfair Display',serif;
+  font-size:1.4rem;color:var(--gold);
+  opacity:0.55;flex-shrink:0;width:24px;line-height:1;
+}
+.b2b-step-period{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.6rem;color:var(--gold);letter-spacing:0.1em;
+  text-transform:uppercase;margin-bottom:6px;
+}
+.b2b-step-text{font-size:0.83rem;color:var(--dim);line-height:1.65;}
+
+.b2b-comp-row{
+  display:grid;grid-template-columns:110px 1fr 1fr;
+  border-bottom:1px solid var(--border);
+  background:var(--s1);
+}
+.b2b-comp-row:hover{background:var(--s2);}
+.b2b-comp-row:last-child{border-bottom:none;}
+.b2b-comp-head{
+  display:grid;grid-template-columns:110px 1fr 1fr;
+  background:var(--bg);border-bottom:1px solid var(--border);
+}
+
+/* ─── PM SECTION ─────────────────────────── */
+.pm-grid{
+  display:grid;
+  grid-template-columns:1fr 1.3fr;
+  gap:56px;align-items:start;
+}
+.pm-name{
+  font-family:'Playfair Display',serif;
+  font-size:2.6rem;line-height:1.05;
+  color:var(--text-b);margin-bottom:6px;
+}
+.pm-role{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:20px;
+}
+.pm-bio{font-size:0.9rem;color:var(--dim);line-height:1.8;margin-bottom:28px;}
+
+.cred-list{display:flex;flex-direction:column;gap:10px;}
+.cred{
+  display:flex;gap:14px;align-items:flex-start;
+  padding:16px;
+  background:var(--s1);border:1px solid var(--border);
+  border-radius:var(--r-sm);
+  transition:border-color 0.2s;
+}
+.cred:hover{border-color:var(--gold-bd);}
+.cred-marker{
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:1rem;color:var(--gold);
+  flex-shrink:0;width:20px;opacity:0.7;
+}
+.cred-name{font-size:0.82rem;font-weight:600;color:var(--text-b);margin-bottom:3px;}
+.cred-detail{font-size:0.78rem;color:var(--dim);line-height:1.55;}
+
+.vp-list{display:flex;flex-direction:column;gap:14px;}
+.vp{
+  padding:24px 26px;
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  background:var(--s1);
+  position:relative;overflow:hidden;
+  transition:border-color 0.25s;
+}
+.vp:hover{border-color:var(--gold-bd);}
+.vp::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,var(--gold),transparent);
+  opacity:0;transition:opacity 0.3s;
+}
+.vp:hover::before{opacity:1;}
+.vp-header{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.vp-marker{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.65rem;letter-spacing:0.08em;
+  color:var(--gold);width:20px;flex-shrink:0;
+}
+.vp-title{font-size:0.93rem;font-weight:600;color:var(--text-b);}
+.vp-body{font-size:0.83rem;color:var(--dim);line-height:1.7;}
+
+.ninety-days{
+  margin-top:40px;
+  background:var(--gold-lt);
+  border:1px solid var(--gold-bd);
+  border-radius:var(--r);
+  padding:28px;
+}
+.ninety-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.15rem;color:var(--text-b);margin-bottom:4px;
+}
+.ninety-sub{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:16px;
+}
+.ninety-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.ninety-list li{
+  display:flex;gap:12px;font-size:0.83rem;color:var(--dim);line-height:1.5;
+}
+.ninety-list li::before{
+  content:'→';color:var(--gold);font-size:0.75rem;
+  flex-shrink:0;margin-top:2px;
+}
+
+/* ─── FLYWHEEL ───────────────────────────── */
+.flywheel{
+  background:var(--s2);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:32px;
+  margin-top:40px;
+}
+.flywheel-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem;color:var(--text-b);
+  margin-bottom:6px;
+}
+.flywheel-sub{font-size:0.82rem;color:var(--dim);margin-bottom:24px;}
+.flywheel-items{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:12px;
+}
+.fly-item{
+  background:var(--s1);
+  border:1px solid var(--border);
+  border-radius:var(--r-sm);
+  padding:16px;
+  position:relative;
+}
+.fly-arrow{
+  position:absolute;top:50%;right:-13px;
+  font-size:0.7rem;color:var(--gold);
+  transform:translateY(-50%);
+  z-index:2;
+  display:none;
+}
+.fly-item:not(:last-child) .fly-arrow{display:block;}
+.fly-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.55rem;letter-spacing:0.1em;color:var(--gold);margin-bottom:6px;
+}
+.fly-text{font-size:0.8rem;color:var(--dim);line-height:1.5;}
+
+/* ─── QUOTE BLOCK ────────────────────────── */
+.quote-block{
+  margin:48px 0;padding:36px;
+  border-left:3px solid var(--gold);
+  background:var(--gold-lt);
+  border-radius:0 var(--r) var(--r) 0;
+}
+.quote-text{
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:clamp(1rem,2vw,1.2rem);
+  color:var(--text-b);line-height:1.55;
+  margin-bottom:12px;
+}
+.quote-text span{color:var(--gold);}
+.quote-attr{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--dim);
+}
+
+/* ─── CLOSING ────────────────────────────── */
+.closing{
+  padding:80px 28px;
+  text-align:center;
+  border-top:1px solid var(--border);
+}
+.closing-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.4rem,3vw,2rem);
+  font-style:italic;color:var(--text-b);
+  line-height:1.4;margin-bottom:16px;
+}
+.closing-title span{color:var(--gold);}
+.closing-attr{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);
+}
+
+/* ─── FADE ANIMATIONS ────────────────────── */
+.fade{
+  opacity:0;transform:translateY(20px);
+  transition:opacity 0.6s ease,transform 0.6s ease;
+}
+.fade.in{opacity:1;transform:none;}
+.fd1{transition-delay:0.05s}
+.fd2{transition-delay:0.12s}
+.fd3{transition-delay:0.19s}
+.fd4{transition-delay:0.26s}
+.fd5{transition-delay:0.33s}
+
+/* ─── MOBILE OVERRIDES ───────────────────── */
+@media(max-width:768px){
+  .topbar{padding:0 16px;}
+  .topbar-meta{display:none;}
+  .tabbar-inner{padding:0 8px;}
+  .tab-btn{padding:13px 14px;font-size:0.6rem;}
+  .wrap{padding:0 16px;}
+  .pad{padding:48px 0;}
+  .panel{padding-top:100px;}
+
+  .panel-hero{padding:40px 0 36px;margin-bottom:40px;}
+  .s-title{font-size:clamp(1.7rem,7vw,2.6rem);}
+
+  .stat-row{grid-template-columns:1fr 1fr;}
+  .card-grid{grid-template-columns:1fr;}
+
+  /* Competitor table → stacked on mobile */
+  .comp-head{display:none;}
+  .comp-row{
+    grid-template-columns:1fr;
+    border-bottom:2px solid var(--border);
+  }
+  .comp-row:last-child{border-bottom:none;}
+  .cd{border-right:none;border-bottom:1px solid var(--border);}
+  .cd:last-child{border-bottom:none;}
+  .cd::before{
+    content:attr(data-h);display:block;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.55rem;letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:5px;
+  }
+
+  /* Bets */
+  .bet{padding:28px 20px;}
+  .bet-body{grid-template-columns:1fr;}
+  .bet-number{font-size:2.2rem;}
+
+  /* Roadmap */
+  .phase-grid{grid-template-columns:1fr;}
+
+  /* B2B */
+  .b2b-grid{grid-template-columns:1fr;}
+  .b2b-comp-head{display:none;}
+  .b2b-comp-row{
+    grid-template-columns:1fr;
+    border-bottom:2px solid var(--border);
+  }
+  .b2b-comp-row:last-child{border-bottom:none;}
+  .cd.b2b{border-right:none;border-bottom:1px solid var(--border);}
+  .cd.b2b:last-child{border-bottom:none;}
+
+  /* PM */
+  .pm-grid{grid-template-columns:1fr;gap:36px;}
+
+  .govern-grid{grid-template-columns:1fr 1fr;}
+
+  .flywheel-items{grid-template-columns:1fr 1fr;}
+  .fly-arrow{display:none!important;}
+}
+
+@media(max-width:480px){
+  .govern-grid{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:1fr;}
+  .flywheel-items{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-brand">ZiMoney — Product Growth Blueprint</div>
+  <div class="topbar-meta">Confidential &nbsp;·&nbsp; May 2026</div>
+</div>
+
+<!-- TAB BAR -->
+<div class="tabbar">
+  <div class="tabbar-inner">
+    <button class="tab-btn active" data-panel="overview">Overview</button>
+    <button class="tab-btn" data-panel="market">Market Intelligence</button>
+    <button class="tab-btn" data-panel="strategy">Five Strategic Bets</button>
+    <button class="tab-btn" data-panel="roadmap">12-Month Roadmap</button>
+    <button class="tab-btn" data-panel="b2b">B2B Extension</button>
+    <button class="tab-btn" data-panel="pm">The PM</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PANEL 1: OVERVIEW
+═══════════════════════════════════════════ -->
+<div class="panel active" id="panel-overview">
+  <div class="wrap">
+
+    <div class="panel-hero">
+      <div class="panel-hero-orb orb-gold"></div>
+      <div class="panel-hero-orb orb-teal"></div>
+      <div class="s-eyebrow fade">Product Strategy &amp; Growth Plan</div>
+      <h1 class="s-title fade fd1">
+        ZiMoney — what it<br>
+        could <i>become.</i>
+      </h1>
+      <p class="s-lead fade fd2">
+        A structured analysis of ZiMoney's current position, the competitive landscape, and a sequenced 12–18 month roadmap to move from a solid remittance app to a corridor-dominant, data-driven financial platform for migrant communities.
+      </p>
+
+      <div class="stat-row fade fd3">
+        <div class="stat-cell">
+          <div class="stat-num">$<span>2</span>B+</div>
+          <div class="stat-label">Estimated annual AUD remittances<br>from Australia to Africa</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num"><span>450</span>K</div>
+          <div class="stat-label">African-born residents<br>in Australia (2021 census)</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">$<span>380</span></div>
+          <div class="stat-label">Average remittance transaction<br>AU → Africa corridor</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num"><span>9</span></div>
+          <div class="stat-label">African corridors currently<br>live on ZiMoney</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Where ZiMoney stands -->
+    <div class="pad-sm">
+      <div class="s-eyebrow fade">01 — Position Assessment</div>
+      <h2 class="s-title fade fd1">Strong foundation.<br><i>Untapped potential.</i></h2>
+      <p class="s-lead fade fd2">ZiMoney has done the hard work most startups never complete: regulatory approval, compliance infrastructure, and a live digital product. The question now is what gets built on top of it.</p>
+
+      <div class="card-grid" style="margin-top:36px;">
+        <div class="card fade fd1">
+          <div class="card-top teal"></div>
+          <div class="card-label">Regulatory Moat</div>
+          <div class="card-title">AUSTRAC registration + AML/CTF framework</div>
+          <div class="card-body">Most competitors took years and millions to reach this point. ZiMoney has the licence, the real-time monitoring, and the compliance infrastructure. This is not just table stakes — it's a competitive moat that prevents casual entry. It's also a brand story: in a market where scams are rampant, regulated = trusted.</div>
+        </div>
+        <div class="card fade fd2">
+          <div class="card-top teal"></div>
+          <div class="card-label">Live Product</div>
+          <div class="card-title">Working app, 9 corridors, real-time tracking</div>
+          <div class="card-body">Bank deposit and mobile wallet payouts are live. Fee transparency before confirmation is in place. The onboarding and KYC flow is functional. The foundation is solid — what's missing is depth, retention mechanics, and recipient-side visibility.</div>
+        </div>
+        <div class="card fade fd3">
+          <div class="card-top teal"></div>
+          <div class="card-label">Mission Credibility</div>
+          <div class="card-title">Purpose-built for migrant communities</div>
+          <div class="card-body">ZiMoney's "financial inclusion for underserved markets" positioning isn't marketing copy — it shapes product decisions, corridor selection, and customer relationships. This authenticity is impossible to fake, and impossible for Wise or Revolut to replicate at their scale.</div>
+        </div>
+        <div class="card fade fd1">
+          <div class="card-top gold"></div>
+          <div class="card-label">Gap — Payout Depth</div>
+          <div class="card-title">Cash pickup absent; mobile money limited</div>
+          <div class="card-body">Bank deposit alone leaves significant volume on the table. In Zimbabwe, Ethiopia, and rural Ghana, many recipients cannot access formal banking. Remitly, WorldRemit, and Ria serve them via cash pickup and deep mobile money integrations. ZiMoney cannot yet.</div>
+        </div>
+        <div class="card fade fd2">
+          <div class="card-top rose"></div>
+          <div class="card-label">Gap — Recipient Experience</div>
+          <div class="card-title">The person receiving has near-zero visibility</div>
+          <div class="card-body">The family member in Harare or Accra gets an SMS at best. No tracking link. No estimated arrival time. No product touchpoint. This is the single most underdeveloped surface in the product — and the most powerful word-of-mouth opportunity in diaspora communities.</div>
+        </div>
+        <div class="card fade fd3">
+          <div class="card-top rose"></div>
+          <div class="card-label">Gap — Retention Mechanics</div>
+          <div class="card-title">Monthly senders have no reason to stay</div>
+          <div class="card-body">No scheduled or recurring transfers. No rate alerts. No referral engine. Migrants who remit monthly — the most valuable cohort — are currently served reactively. Every month is a new acquisition event instead of a retention metric.</div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="rule">
+
+    <!-- Executive thesis -->
+    <div class="pad-sm">
+      <div class="s-eyebrow fade">02 — The Thesis</div>
+      <h2 class="s-title fade fd1"><i>The argument</i><br>in plain terms.</h2>
+
+      <div class="quote-block fade fd2">
+        <p class="quote-text">"ZiMoney's strategy should not be to compete with Wise globally. It should be to <span>own 4–5 AU→Africa corridors end-to-end</span> — with the richest payout options, the deepest local trust, and the best recipient experience in those routes — and then expand from a position of dominance rather than dilution."</p>
+        <div class="quote-attr">Core Strategic Position</div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card fade fd1">
+          <div class="card-label">Why Focus Wins</div>
+          <div class="card-title">Depth beats breadth at this stage</div>
+          <div class="card-body">Wise serves 140+ countries. Remitly covers 170. ZiMoney serves 9. That is not a weakness — it's the opportunity. A focused competitor who is objectively the best option in Zimbabwe and Ghana will outperform a mediocre competitor in 50 countries. The unit economics of deep corridor ownership are significantly better than shallow global coverage.</div>
+        </div>
+        <div class="card fade fd2">
+          <div class="card-label">Why Now</div>
+          <div class="card-title">Market conditions are accelerating</div>
+          <div class="card-body">PayTo adoption in Australia is creating instant bank-funded transfers. African mobile money infrastructure (M-Pesa, MTN MoMo, EcoCash) has matured to API-ready. Post-COVID digital adoption across Africa is permanent. AUSTRAC's tightening compliance requirements are raising the bar for entry — benefiting incumbents who are already compliant.</div>
+        </div>
+        <div class="card fade fd3">
+          <div class="card-label">Why ZiMoney</div>
+          <div class="card-title">The rails are already built</div>
+          <div class="card-body">The KYC infrastructure, the AUSTRAC compliance framework, the payout partner relationships — these took years and significant capital to build. The next phase of ZiMoney's growth doesn't require rebuilding the foundation. It requires building intelligently on top of it, with product depth and community trust that incumbents cannot easily replicate.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PANEL 2: MARKET INTELLIGENCE
+═══════════════════════════════════════════ -->
+<div class="panel" id="panel-market">
+  <div class="wrap">
+    <div class="panel-hero">
+      <div class="panel-hero-orb orb-gold"></div>
+      <div class="s-eyebrow fade">Market Intelligence</div>
+      <h1 class="s-title fade fd1">What the leaders<br>are <i>actually doing.</i></h1>
+      <p class="s-lead fade fd2">Not a feature checklist. A reading of strategic intent — what each player is optimising for, where they are genuinely strong, and where ZiMoney has room to outmanoeuvre them.</p>
+    </div>
+
+    <!-- Competitor table -->
+    <div class="pad-sm">
+      <div class="s-eyebrow fade">Competitive Landscape</div>
+      <h2 class="s-title fade fd1"><i>Six players.</i><br>Six different bets.</h2>
+
+      <div class="comp-table fade fd2">
+        <div class="comp-head">
+          <div class="ch">Player</div>
+          <div class="ch">Core Strategy &amp; Standout Moves</div>
+          <div class="ch">AU → Africa Depth</div>
+          <div class="ch">ZiMoney Opportunity</div>
+        </div>
+
+        <div class="comp-row">
+          <div class="cd" data-h="Player">
+            <span class="cd-name">Wise</span>
+            <span class="cd-tag tag-a">Global Leader</span>
+          </div>
+          <div class="cd" data-h="Core Strategy">
+            <ul>
+              <li>Multi-currency account as the core retention mechanic — users hold AUD, GHS, KES</li>
+              <li>Mid-market FX rate with explicit fee as %, not hidden in margin</li>
+              <li>140+ countries, debit cards, earn on balances</li>
+            </ul>
+          </div>
+          <div class="cd" data-h="AU → Africa Depth">
+            <ul>
+              <li>Strong for South Africa, Kenya, Ghana via bank deposit</li>
+              <li>Limited mobile money depth — no M-Pesa, no MTN MoMo</li>
+              <li>No cash pickup anywhere in Africa</li>
+            </ul>
+          </div>
+          <div class="cd" data-h="ZiMoney Opportunity">
+            <ul>
+              <li>Wise's mobile money gap is ZiMoney's entry point in Kenya, Tanzania, Uganda</li>
+              <li>Match Wise on pricing transparency; beat them on payout diversity</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="comp-row">
+          <div class="cd" data-h="Player">
+            <span class="cd-name">Remitly</span>
+            <span class="cd-tag tag-a">Corridor Specialist</span>
+          </div>
+          <div class="cd" data-h="Core Strategy">
+            <ul>
+              <li>Delivery time guarantees with fee refund if missed — trust as a product feature</li>
+              <li>Economy vs Express tiers — price/speed trade-off made explicit</li>
+              <li>Bank + mobile wallet + cash pickup per corridor; PayTo in AU</li>
+            </ul>
+          </div>
+          <div class="cd" data-h="AU → Africa Depth">
+            <ul>
+              <li>Very deep: Ghana, Zimbabwe, Nigeria, Kenya — cash pickup included</li>
+              <li>Strong promotional pricing on first transfer per corridor</li>
+            </ul>
+          </div>
+          <div class="cd" data-h="ZiMoney Opportunity">
+            <ul>
+              <li>Remitly's delivery guarantees set a trust expectation — ZiMoney must match delivery clarity even without a formal guarantee</li>
+              <li>Community trust angle is Remitly's weakness — they're a brand, not a community player</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="comp-row">
+          <div class="cd" data-h="Player">
+            <span class="cd-name">Sendwave</span>
+            <span class="cd-tag tag-b">Africa-First</span>
+          </div>
+          <div class="cd" data-h="Core Strategy">
+            <ul>
+              <li>Fee-free (or near-zero) positioning as the core acquisition hook</li>
+              <li>Near-instant mobile money payouts — speed as the product</li>
+              <li>Mobile-first, radically minimal flow — 2 screens to send</li>
+            </ul>
+          </div>
+          <div class="cd" data-h="AU → Africa Depth">
+            <ul>
+              <li>Kenya, Ghana, Tanzania, Uganda — mobile money depth is best-in-class</li>
+              <li>Does not serve South Africa, Ethiopia, Rwanda</li>
+            </ul>
+          </div>
+          <div class="cd" data-h="ZiMoney Opportunity">
+            <ul>
+              <li>Sendwave shows diaspora communities will switch for zero fees + instant payouts</li>
+              <li>South Africa is Sendwave's gap — and AU→SA is ZiMoney's biggest potential corridor</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="comp-row">
+          <div class="cd" data-h="Player">
+            <span class="cd-name">WorldRemit</span>
+            <span class="cd-tag tag-a">Payout Breadth</span>
+          </div>
+          <div class="cd" data-h="Core Strategy">
+            <ul>
+              <li>Widest payout diversity: cash pickup + mobile wallets + bank + airtime top-up</li>
+              <li>Two-sided tracking — sender and recipient both notified at each stage</li>
+              <li>50+ African countries, agent network</li>
+            </ul>
+          </div>
+          <div class="cd" data-h="AU → Africa Depth">
+            <ul>
+              <li>Strongest competitor for Zimbabwe (Ecocash, bank, cash)</li>
+              <li>Airtime top-up available in 12 African countries from Australia</li>
+            </ul>
+          </div>
+          <div class="cd" data-h="ZiMoney Opportunity">
+            <ul>
+              <li>WorldRemit's recipient notification model is what ZiMoney should replicate first — minimal build, maximum trust impact</li>
+              <li>Airtime top-up is low-cost, high-frequency — builds app habit between monthly remittances</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="comp-row">
+          <div class="cd" data-h="Player">
+            <span class="cd-name">Ria</span>
+            <span class="cd-tag tag-b">Agent Network</span>
+          </div>
+          <div class="cd" data-h="Core Strategy">
+            <ul>
+              <li>Physical agent network combined with digital — trusted brand in communities</li>
+              <li>First-transfer promotional pricing, corridor-specific campaigns</li>
+              <li>Strong in communities where cash is still trusted over apps</li>
+            </ul>
+          </div>
+          <div class="cd" data-h="AU → Africa Depth">
+            <ul>
+              <li>Cash pickup in most major African cities</li>
+              <li>Competitive rates AU → Africa on promotional basis</li>
+            </ul>
+          </div>
+          <div class="cd" data-h="ZiMoney Opportunity">
+            <ul>
+              <li>Ria's trust model is built on physical presence; ZiMoney can build the same trust digitally through community ambassadors</li>
+              <li>African diaspora WhatsApp communities in AU are Ria's blind spot</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="comp-row">
+          <div class="cd" data-h="Player">
+            <span class="cd-name">Revolut</span>
+            <span class="cd-tag tag-c">Super-App</span>
+          </div>
+          <div class="cd" data-h="Core Strategy">
+            <ul>
+              <li>Full financial super-app: transfers, cards, investment, crypto</li>
+              <li>African routes available but not the strategic focus</li>
+              <li>Wins on multi-product stickiness, not corridor depth</li>
+            </ul>
+          </div>
+          <div class="cd" data-h="AU → Africa Depth">
+            <ul>
+              <li>Present but not optimised for African corridors</li>
+              <li>No mobile money integrations, no cash pickup</li>
+            </ul>
+          </div>
+          <div class="cd" data-h="ZiMoney Opportunity">
+            <ul>
+              <li>Revolut treats Africa as a side-market; ZiMoney can treat it as the core — and win on depth</li>
+              <li>Revolut's African users are underserved within its own product</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="rule">
+
+    <!-- Corridor intelligence -->
+    <div class="pad-sm">
+      <div class="s-eyebrow fade">Corridor Intelligence</div>
+      <h2 class="s-title fade fd1">Not all corridors<br>are <i>equal.</i></h2>
+      <p class="s-lead fade fd2">Each corridor has distinct financial infrastructure, compliance complexity, and payout dynamics. The product strategy must reflect this — not treat Ghana like Zimbabwe, or South Africa like Kenya.</p>
+
+      <div class="corridor-grid" style="margin-top:36px;">
+        <div class="corridor-card fade fd1">
+          <div class="corr-name">South Africa</div>
+          <div class="corr-detail">Highly banked formal sector. Large AU diaspora — 100K+ South African-born residents in Australia. FNB, Standard Bank integrations are the priority. Mobile money growing via MTN and Vodacom but bank remains dominant. Low mobile money dependency vs East Africa.</div>
+          <div class="corr-tags">
+            <span class="corr-tag live">Live</span>
+            <span class="corr-tag priority">Priority 1</span>
+            <span class="corr-tag">Bank Focus</span>
+          </div>
+        </div>
+        <div class="corridor-card fade fd2">
+          <div class="corr-name">Zimbabwe</div>
+          <div class="corr-detail">De facto dollarization — recipients want USD payouts, not ZWL. EcoCash (Cassava) is the dominant mobile money provider with 12M+ users. Compliance complexity due to forex controls. WorldRemit is the strongest competitor here. ZiMoney's gap: EcoCash integration and USD payout rails.</div>
+          <div class="corr-tags">
+            <span class="corr-tag live">Live</span>
+            <span class="corr-tag priority">Priority 1</span>
+            <span class="corr-tag">USD Payout</span>
+            <span class="corr-tag">EcoCash</span>
+          </div>
+        </div>
+        <div class="corridor-card fade fd3">
+          <div class="corr-name">Ghana</div>
+          <div class="corr-detail">MTN Mobile Money (MoMo) has 22M+ registered users — effectively the financial system for millions. GHS is relatively stable. Urban recipients are highly digitally literate. Strong competitor presence (Sendwave, Remitly, WorldRemit) but community trust acquisition is the differentiator.</div>
+          <div class="corr-tags">
+            <span class="corr-tag live">Live</span>
+            <span class="corr-tag priority">Priority 2</span>
+            <span class="corr-tag">MTN MoMo</span>
+          </div>
+        </div>
+        <div class="corridor-card fade fd4">
+          <div class="corr-name">Kenya</div>
+          <div class="corr-detail">M-Pesa serves 30M+ active users — near-universal adoption. API access is mature and reliable. Near-instant payouts are achievable. Sophisticated, tech-savvy recipient base. Sendwave is strong here. ZiMoney's entry: match on speed, win on recipient experience and community trust.</div>
+          <div class="corr-tags">
+            <span class="corr-tag live">Live</span>
+            <span class="corr-tag priority">Priority 2</span>
+            <span class="corr-tag">M-Pesa</span>
+          </div>
+        </div>
+        <div class="corridor-card fade fd5">
+          <div class="corr-name">Nigeria</div>
+          <div class="corr-detail">Largest African diaspora globally. Complex forex environment (NGNUSD spread issues). CBN regulations create compliance overhead. But: enormous opportunity and high average transaction values. Requires dedicated corridor compliance investment. Not a day-1 priority — a Phase 2 build after the simpler corridors are owned.</div>
+          <div class="corr-tags">
+            <span class="corr-tag">Planned</span>
+            <span class="corr-tag priority">Phase 2</span>
+            <span class="corr-tag">Compliance Heavy</span>
+          </div>
+        </div>
+        <div class="corridor-card fade fd1">
+          <div class="corr-name">Ethiopia</div>
+          <div class="corr-detail">Fastest-growing African economy. Restrictive forex controls historically — but 2024 reforms are opening the corridor. Telebirr (Ethiotelecom) launched in 2021 with 40M+ users. Near-zero competition from major players right now. A niche ZiMoney could own early, before Remitly or WorldRemit move in.</div>
+          <div class="corr-tags">
+            <span class="corr-tag live">Live</span>
+            <span class="corr-tag priority">Opportunity</span>
+            <span class="corr-tag">First-Mover</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="rule">
+
+    <div class="pad-sm">
+      <div class="s-eyebrow fade">The Synthesis</div>
+      <h2 class="s-title fade fd1"><i>The core insight</i><br>from all of this.</h2>
+      <div class="quote-block fade fd2">
+        <p class="quote-text">"Leaders in this space don't win by being present everywhere. They win by being <span>genuinely irreplaceable in specific corridors</span> — with payout types, local infrastructure, and community trust that competitors cannot replicate quickly. ZiMoney's window is now, before the major players invest in the corridors where ZiMoney is already live."</p>
+        <div class="quote-attr">Competitive Synthesis</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PANEL 3: STRATEGY
+═══════════════════════════════════════════ -->
+<div class="panel" id="panel-strategy">
+  <div class="wrap">
+    <div class="panel-hero">
+      <div class="panel-hero-orb orb-gold"></div>
+      <div class="s-eyebrow fade">Five Strategic Bets</div>
+      <h1 class="s-title fade fd1">Where the <i>real</i><br>opportunity lives.</h1>
+      <p class="s-lead fade fd2">Beyond the standard competitor playbook. These are the moves that create emotionally resonant, defensible product differentiation — not just feature parity with players who have fifty times the budget.</p>
+    </div>
+
+    <div class="pad-sm">
+
+      <!-- BET 1 -->
+      <div class="bet fade">
+        <div class="bet-header">
+          <div class="bet-number">01</div>
+          <div class="bet-title-block">
+            <div class="bet-eyebrow">The Untouched Surface</div>
+            <h3 class="bet-title">Build the recipient experience nobody has thought to build</h3>
+          </div>
+        </div>
+        <div class="bet-body">
+          <div>
+            <div class="bet-insight-label">The Insight</div>
+            <p class="bet-insight-text">Every remittance platform — Wise, Remitly, Sendwave, WorldRemit — obsesses over the sender's experience. The person in Australia who opens the app, selects a recipient, reviews the rate, confirms, and tracks the send. That flow has been polished to near-perfection by every major player.<br><br>
+            The person <em>receiving</em> money in Harare or Accra gets an SMS at best. They have no tracking link, no visibility into timing, no product touchpoint. They wait. They check with their family. Sometimes the money arrives and they don't know it's there yet.<br><br>
+            This matters enormously because in African diaspora communities, the sender's platform choice is heavily influenced by what the receiver reports back. "Mum said it arrived in 10 minutes and she got a message with a tracking link" is more powerful than any marketing campaign.</p>
+          </div>
+          <div class="bet-play">
+            <div class="bet-play-label">The Play</div>
+            <p class="bet-play-text">
+              <strong>Phase 1:</strong> A lightweight recipient notification layer via WhatsApp Business API or SMS, triggered at each transaction state change. No app install required from the recipient. A trackable link showing real-time status — "your transfer from Australia is in transit, expected in 15 minutes."<br><br>
+              <strong>Phase 2:</strong> A ZiMoney recipient micro-experience — a lightweight web page (not an app) where recipients can see their transfer history, confirm amounts, and share that they've received. Zero friction, maximum trust signal.<br><br>
+              <strong>Long-term:</strong> The receiver in Africa becomes an acquisition engine — recommending ZiMoney to others who want to send from Australia.
+            </p>
+          </div>
+        </div>
+        <div class="bet-tags">
+          <span class="bet-tag">Word-of-Mouth Engine</span>
+          <span class="bet-tag">Low Build Cost</span>
+          <span class="bet-tag">No Competitor Has This</span>
+          <span class="bet-tag">Trust Signal</span>
+        </div>
+      </div>
+
+      <!-- BET 2 -->
+      <div class="bet fade fd1">
+        <div class="bet-header">
+          <div class="bet-number">02</div>
+          <div class="bet-title-block">
+            <div class="bet-eyebrow">The Emotional Differentiator</div>
+            <h3 class="bet-title">Purpose-tagged transfers — competing on meaning, not just rate</h3>
+          </div>
+        </div>
+        <div class="bet-body">
+          <div>
+            <div class="bet-insight-label">The Insight</div>
+            <p class="bet-insight-text">Migrants don't send money for abstract reasons. They send for school fees. Medical bills. Rent. Funeral costs. Emergency support after a drought or job loss. Each transfer carries enormous emotional weight.<br><br>
+            The current product — across ZiMoney and every competitor — treats every transfer identically. A number leaving one account and arriving in another. There is no record of what it was for. No emotional resonance in the UI. No recognition that this $400 transfer might be a daughter's university deposit.<br><br>
+            Building "Transfer Purpose" as a first-class product concept changes everything. It creates data. It creates marketing. It creates a reason to choose ZiMoney over a cheaper competitor. "ZiMoney for school fees" is a campaign, a product, and a community — not just a feature.</p>
+          </div>
+          <div class="bet-play">
+            <div class="bet-play-label">The Play</div>
+            <p class="bet-play-text">
+              <strong>MVP:</strong> A simple purpose tag at the confirmation step — school fees, medical, rent, family support, emergency. One tap. Collect the data first, then build from it.<br><br>
+              <strong>Phase 2:</strong> Purpose-specific flows. School fee transfers with term-date scheduling and school-year reminders. Medical emergency transfers with urgency routing and faster processing. Recurring rent transfers aligned to month-start.<br><br>
+              <strong>Phase 3:</strong> A "Family Impact Dashboard" — showing the sender how their support has broken down over 12 months. "You've sent $4,200 this year — $1,800 in school fees, $900 in medical, $1,500 in living support." This is the feature that makes ZiMoney emotionally irreplaceable.
+            </p>
+          </div>
+        </div>
+        <div class="bet-tags">
+          <span class="bet-tag">Brand Differentiation</span>
+          <span class="bet-tag">Data Asset</span>
+          <span class="bet-tag">Marketing Anchor</span>
+          <span class="bet-tag">Retention Driver</span>
+        </div>
+      </div>
+
+      <!-- BET 3 -->
+      <div class="bet fade fd2">
+        <div class="bet-header">
+          <div class="bet-number">03</div>
+          <div class="bet-title-block">
+            <div class="bet-eyebrow">Retention at Near-Zero Cost</div>
+            <h3 class="bet-title">Rate watch — the highest-return, lowest-cost feature ZiMoney hasn't built</h3>
+          </div>
+        </div>
+        <div class="bet-body">
+          <div>
+            <div class="bet-insight-label">The Insight</div>
+            <p class="bet-insight-text">Regular remittance senders are exchange rate obsessives. AUD/ZWL. AUD/KES. AUD/GHS. They check rates on Monday and wait until Thursday. They have four browser tabs open comparing platforms. They delay non-urgent transfers by a week watching for rate movement.<br><br>
+            No Australian remittance app currently has a properly designed rate alert feature. Not Wise. Not Remitly. Not Sendwave. This is a push notification use case that costs almost nothing to build — it requires watching a rate feed and triggering a notification when a user-defined threshold is crossed.<br><br>
+            The value is disproportionate: it increases app open rates, creates a reason to come back when the app hasn't been opened in two weeks, and directly converts intent to action. "The AUD/KES rate just hit 85 — that's your target. Send now?" is a revenue-generating notification.</p>
+          </div>
+          <div class="bet-play">
+            <div class="bet-play-label">The Play</div>
+            <p class="bet-play-text">
+              <strong>MVP:</strong> Per-corridor rate watch with a simple threshold-setting UI. "Notify me when AUD/KES reaches [X]." Push notification with a deep link into the send flow, pre-filled with the user's usual recipient and amount.<br><br>
+              <strong>Phase 2:</strong> Rate trend charts — 7-day, 30-day historical for each corridor. Not financial advice — just context. "This rate is 3% above your 30-day average." This is information that builds trust and positions ZiMoney as the intelligent platform.<br><br>
+              <strong>Natural pair:</strong> This feature pairs directly with scheduled transfers. "Set a rate threshold, and when it's hit, automatically send your monthly remittance." This is a product no competitor has built for this market.
+            </p>
+          </div>
+        </div>
+        <div class="bet-tags">
+          <span class="bet-tag">No Competitor Has This</span>
+          <span class="bet-tag">Push Notification Revenue</span>
+          <span class="bet-tag">DAU/MAU Improvement</span>
+          <span class="bet-tag">Low Build Cost</span>
+        </div>
+      </div>
+
+      <!-- BET 4 -->
+      <div class="bet fade fd3">
+        <div class="bet-header">
+          <div class="bet-number">04</div>
+          <div class="bet-title-block">
+            <div class="bet-eyebrow">Asymmetric Acquisition</div>
+            <h3 class="bet-title">Community-led growth — not referral codes, but real community trust</h3>
+          </div>
+        </div>
+        <div class="bet-body">
+          <div>
+            <div class="bet-insight-label">The Insight</div>
+            <p class="bet-insight-text">Remitly spends tens of millions on paid acquisition. Sendwave built brand through fee-free positioning backed by significant VC funding. ZiMoney at 11–50 people cannot compete on ad spend.<br><br>
+            But the real acquisition channel in African diaspora communities is not Google or Meta ads. It is community trust networks. Church groups in Melbourne and Sydney where the congregation sends money back to Zimbabwe every month. WhatsApp communities for Ghanaian professionals in Australia. Facebook groups by country: "Zimbabwe Melbourne Community," "Kenyan Professionals AU," "South Africans in Adelaide." Cultural associations. Community events.<br><br>
+            In these networks, the person who recommends a money transfer platform is trusted in a way that no ad can replicate. One trusted community connector — a church treasurer, a WhatsApp group admin, a community association president — is worth 50 app installs. Ria has understood this for 30 years with their agent model. ZiMoney can do it digitally.</p>
+          </div>
+          <div class="bet-play">
+            <div class="bet-play-label">The Play</div>
+            <p class="bet-play-text">
+              <strong>"ZiMoney Community Circle":</strong> Identify and recruit 8–12 trusted community connectors per priority corridor — not influencers with follower counts, but people with genuine community standing. Church leaders. WhatsApp community admins. Cultural association treasurers.<br><br>
+              <strong>What they get:</strong> A rate benefit on their own transfers. Simple sharing tools. A dedicated support channel. No sales pressure — just tools to share ZiMoney naturally.<br><br>
+              <strong>What ZiMoney gets:</strong> Organic, trusted acquisition in communities where referrals from trusted people convert at 3–5x the rate of paid acquisition. Community-led growth that Wise and Remitly — too large and corporate to do this authentically — cannot replicate.
+            </p>
+          </div>
+        </div>
+        <div class="bet-tags">
+          <span class="bet-tag">Diaspora-Native</span>
+          <span class="bet-tag">Low CAC</span>
+          <span class="bet-tag">High Conversion</span>
+          <span class="bet-tag">Impossible to Replicate at Scale</span>
+        </div>
+      </div>
+
+      <!-- BET 5 -->
+      <div class="bet fade fd4">
+        <div class="bet-header">
+          <div class="bet-number">05</div>
+          <div class="bet-title-block">
+            <div class="bet-eyebrow">The Data Asset Nobody Talks About</div>
+            <h3 class="bet-title">Corridor intelligence as a compounding strategic moat</h3>
+          </div>
+        </div>
+        <div class="bet-body">
+          <div>
+            <div class="bet-insight-label">The Insight</div>
+            <p class="bet-insight-text">Every transaction ZiMoney processes creates data that competitors don't have: which payout methods fail in Zimbabwe and why, typical transfer amounts by corridor and by time of month, common failure modes in KYC per nationality, average delivery times by payout partner, false positive rates in AML screening by corridor.<br><br>
+            Most remittance companies treat this data as a compliance artifact — something to be stored and reported. The product-forward companies treat it as a strategic asset. It allows them to negotiate better rates with payout partners ("our Zimbabwe volume has grown 40%, we want a revised rate"), tune AML rules to reduce false positives without weakening controls, predict and pre-emptively communicate delays, and price competitively by corridor rather than uniformly.<br><br>
+            This data flywheel compounds: the more transactions, the better the intelligence; the better the intelligence, the better the product; the better the product, the more transactions.</p>
+          </div>
+          <div class="bet-play">
+            <div class="bet-play-label">The Play</div>
+            <p class="bet-play-text">
+              <strong>Foundational:</strong> Instrument every transaction with rich metadata from day one — corridor, payout type, time-of-day, failure reason, delivery time, support contact generated. Build this before the volume makes it painful to retrofit.<br><br>
+              <strong>Operational use:</strong> Monthly "Corridor Scorecards" reviewed by product and ops — success rate, average delivery time, payout partner reliability, false positive rate. Data-driven decisions, not gut-feel prioritisation.<br><br>
+              <strong>Strategic use:</strong> Corridor intelligence informs partner negotiations, pricing decisions, compliance calibration, and new corridor launch sequencing. ZiMoney makes better decisions faster than competitors who are guessing.
+            </p>
+          </div>
+        </div>
+        <div class="bet-tags">
+          <span class="bet-tag">Compounding Advantage</span>
+          <span class="bet-tag">Partner Negotiation Leverage</span>
+          <span class="bet-tag">Compliance Efficiency</span>
+          <span class="bet-tag">Long-Term Moat</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Flywheel -->
+    <div class="flywheel fade">
+      <div class="flywheel-title">How these five bets reinforce each other</div>
+      <div class="flywheel-sub">This is not five independent initiatives. Each bet feeds the next — they are designed to compound.</div>
+      <div class="flywheel-items">
+        <div class="fly-item">
+          <div class="fly-num">Bet 01</div>
+          <div class="fly-text">Recipient experience drives word-of-mouth in diaspora communities</div>
+          <div class="fly-arrow">→</div>
+        </div>
+        <div class="fly-item">
+          <div class="fly-num">Bet 04</div>
+          <div class="fly-text">Community Circle amplifies that word-of-mouth across trust networks</div>
+          <div class="fly-arrow">→</div>
+        </div>
+        <div class="fly-item">
+          <div class="fly-num">Bet 02 + 03</div>
+          <div class="fly-text">Purpose tags and rate watch convert new users into retained monthly senders</div>
+          <div class="fly-arrow">→</div>
+        </div>
+        <div class="fly-item">
+          <div class="fly-num">Bet 05</div>
+          <div class="fly-text">Higher volume creates corridor intelligence that improves every other bet</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PANEL 4: ROADMAP
+═══════════════════════════════════════════ -->
+<div class="panel" id="panel-roadmap">
+  <div class="wrap">
+    <div class="panel-hero">
+      <div class="panel-hero-orb orb-gold"></div>
+      <div class="s-eyebrow fade">12-Month Product Roadmap</div>
+      <h1 class="s-title fade fd1">Sequenced.<br><i>Measurable.</i> Realistic.</h1>
+      <p class="s-lead fade fd2">Strategy is only as good as its execution. Each phase builds the foundation for the next. Nothing ships without a success metric. Nothing is prioritised without data.</p>
+    </div>
+
+    <div class="pad-sm">
+      <div class="phase-grid">
+
+        <div class="phase phase-1 fade fd1">
+          <span class="ph-badge">Phase One</span>
+          <div class="ph-time">Months 0 — 3</div>
+          <div class="ph-name">Fix the<br>Foundation</div>
+          <div class="ph-goal">Tighten the core experience. Make trust visible. Establish the data baseline required to make smart decisions in Phase 2.</div>
+          <ul class="ph-items">
+            <li class="ph-item"><span class="ph-dot"></span>Full funnel analysis: sign-up → KYC → first send → repeat. Map and fix the top 3 drop-off points with data, not assumptions.</li>
+            <li class="ph-item"><span class="ph-dot"></span>Redesign send flow to a 3-screen mobile-first journey. Stored recipients, favourite corridors, minimal re-entry for repeat senders.</li>
+            <li class="ph-item"><span class="ph-dot"></span>Two-sided notifications: push + SMS for sender, WhatsApp/SMS for recipient at each state change. WorldRemit-level visibility.</li>
+            <li class="ph-item"><span class="ph-dot"></span>Radically transparent all-in pricing: fee + FX margin explicit, with mid-market rate comparison where compliant.</li>
+            <li class="ph-item"><span class="ph-dot"></span>Rate watch MVP: push alerts when selected corridor rate crosses user-defined threshold. Simple, high-impact, no competitor has it.</li>
+            <li class="ph-item"><span class="ph-dot"></span>Purpose tag MVP: one-tap reason selection at confirmation. Collect data before building deeper.</li>
+            <li class="ph-item"><span class="ph-dot"></span>Corridor instrumentation: rich metadata on every transaction. Build the intelligence layer from the start.</li>
+          </ul>
+          <div class="ph-metrics">
+            <div class="ph-metrics-label">Success Metrics</div>
+            <div class="ph-pills">
+              <span class="ph-pill">Quote → Send Conversion</span>
+              <span class="ph-pill">Time to First Transfer</span>
+              <span class="ph-pill">Support Tickets / 1K Txns</span>
+              <span class="ph-pill">30-Day Repeat Rate</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase phase-2 fade fd2">
+          <span class="ph-badge">Phase Two</span>
+          <div class="ph-time">Months 3 — 9</div>
+          <div class="ph-name">Own the<br>Corridors</div>
+          <div class="ph-goal">Become the undisputed best option for 4–5 AU→Africa corridors. Go deeper than any competitor on payout types, local UX, and community trust.</div>
+          <ul class="ph-items">
+            <li class="ph-item"><span class="ph-dot"></span>Select priority corridors using Phase 1 data + diaspora estimates: AU→South Africa, Zimbabwe, Ghana, Kenya + one secondary.</li>
+            <li class="ph-item"><span class="ph-dot"></span>Expand payout methods per corridor: bank + mobile money (M-Pesa, MTN, EcoCash) + cash pickup via partner networks where feasible.</li>
+            <li class="ph-item"><span class="ph-dot"></span>Corridor-specific UX: pre-loaded local bank lists, mobile wallet brand logos, localised common transfer reasons, local language where relevant.</li>
+            <li class="ph-item"><span class="ph-dot"></span>Tune KYC/AML rules per corridor with compliance team — reduce false positives using Phase 1 data, maintain AUSTRAC-compliant controls.</li>
+            <li class="ph-item"><span class="ph-dot"></span>Launch Community Circle: 8–10 community connectors per priority corridor. Structured but lightweight — rate benefit, sharing tools, dedicated support.</li>
+            <li class="ph-item"><span class="ph-dot"></span>Recipient micro-experience: lightweight web page for recipients to track, confirm, and share. No app install required.</li>
+            <li class="ph-item"><span class="ph-dot"></span>Basic referral MVP with promo codes and controlled testing per corridor.</li>
+          </ul>
+          <div class="ph-metrics">
+            <div class="ph-metrics-label">Success Metrics</div>
+            <div class="ph-pills">
+              <span class="ph-pill">Corridor Volume Growth</span>
+              <span class="ph-pill">Payout Success Rate</span>
+              <span class="ph-pill">Avg Delivery Time</span>
+              <span class="ph-pill">Blocked Txn Reduction</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase phase-3 fade fd3">
+          <span class="ph-badge">Phase Three</span>
+          <div class="ph-time">Months 9 — 18</div>
+          <div class="ph-name">Build the<br>Platform</div>
+          <div class="ph-goal">Evolve from a remittance app to a financial relationship platform for migrant families. Explore the B2B extension that opens a second, higher-margin revenue stream.</div>
+          <ul class="ph-items">
+            <li class="ph-item"><span class="ph-dot"></span>Scheduled and recurring transfers: weekly/monthly flows for fixed family obligations. Highest-LTV use case — the "set and trust" segment.</li>
+            <li class="ph-item"><span class="ph-dot"></span>Family Impact Dashboard: visualise support over time by purpose tag. Emotionally sticky, shareable, fundamentally differentiating.</li>
+            <li class="ph-item"><span class="ph-dot"></span>Explore "Zi Balance" — stored-value pre-funding for frequent senders, subject to regulatory sign-off. Wise's model, ZiMoney's corridors.</li>
+            <li class="ph-item"><span class="ph-dot"></span>Airtime top-up add-on via partner API — low-cost, high-frequency, builds weekly app habit between monthly remittances.</li>
+            <li class="ph-item"><span class="ph-dot"></span>B2B MVP: business profiles, higher limits, batch CSV upload, basic approval workflows. NGOs and AU recruiters first.</li>
+            <li class="ph-item"><span class="ph-dot"></span>API surface for embedded payouts: allow platforms to embed ZiMoney's AU→Africa rails. Nium model, focused corridors.</li>
+          </ul>
+          <div class="ph-metrics">
+            <div class="ph-metrics-label">Success Metrics</div>
+            <div class="ph-pills">
+              <span class="ph-pill">Customer LTV by Corridor</span>
+              <span class="ph-pill">Scheduled Txn Adoption</span>
+              <span class="ph-pill">B2B Revenue Share</span>
+              <span class="ph-pill">Platform NPS</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <hr class="rule">
+
+    <!-- Governance -->
+    <div class="pad-sm">
+      <div class="s-eyebrow fade">Product Governance</div>
+      <h2 class="s-title fade fd1">How this actually<br><i>gets shipped.</i></h2>
+      <p class="s-lead fade fd2">For an 11–50 person fintech, product governance is often informal and reactive. Establishing a lightweight but rigorous operating rhythm is as important as the roadmap itself.</p>
+
+      <div class="govern-grid" style="margin-top:36px;">
+        <div class="govern-card fade fd1">
+          <div class="govern-title">Weekly Sprint Review</div>
+          <div class="govern-body">What shipped. What's blocked. One metric that moved. No longer than 30 minutes. Keeps velocity visible and blockers surfaced before they become delays.</div>
+        </div>
+        <div class="govern-card fade fd2">
+          <div class="govern-title">Fortnightly Funnel Review</div>
+          <div class="govern-body">Sign-up → KYC → first send → repeat. Conversion at each step. Any regression triggers immediate investigation. Data drives prioritisation, not Slack opinions.</div>
+        </div>
+        <div class="govern-card fade fd3">
+          <div class="govern-title">Monthly Corridor Scorecard</div>
+          <div class="govern-body">Volume, conversion, success rate, delivery time, support tickets, payout partner reliability — per corridor. Each corridor is a mini P&L. Reviewed by product and ops together.</div>
+        </div>
+        <div class="govern-card fade fd4">
+          <div class="govern-title">Quarterly Roadmap Calibration</div>
+          <div class="govern-body">Does the roadmap still reflect what the data is showing? Are there new competitive threats? Has a corridor underperformed expectations? Adjust before it becomes a sunk cost.</div>
+        </div>
+        <div class="govern-card fade fd1">
+          <div class="govern-title">PRD for Every Initiative</div>
+          <div class="govern-body">Problem statement, scope, edge cases, compliance considerations, success metrics, and a 30-day review checkpoint. Discipline from the start prevents the "feature that nobody can define" problem.</div>
+        </div>
+        <div class="govern-card fade fd2">
+          <div class="govern-title">Compliance Review at Design Stage</div>
+          <div class="govern-body">Not at the end. Every feature that touches payments, user data, or onboarding goes to compliance review at wireframe stage — not after engineering has built it. Saves months.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PANEL 5: B2B
+═══════════════════════════════════════════ -->
+<div class="panel" id="panel-b2b">
+  <div class="wrap">
+    <div class="panel-hero">
+      <div class="panel-hero-orb orb-gold"></div>
+      <div class="s-eyebrow fade">B2B Extension</div>
+      <h1 class="s-title fade fd1">Same rails.<br><i>Bigger margin.</i></h1>
+      <p class="s-lead fade fd2">ZiMoney's compliance infrastructure, KYC framework, and payout partnerships cost years and significant capital to build. Businesses need exactly this — and they pay significantly more per transaction for it.</p>
+    </div>
+
+    <div class="pad-sm">
+      <div class="b2b-grid">
+        <div>
+          <div class="s-eyebrow fade">Market Context</div>
+          <h2 class="s-title fade fd1" style="font-size:clamp(1.6rem,3.5vw,2.2rem);">The opportunity<br><i>hiding in plain sight.</i></h2>
+          <p class="s-lead fade fd2" style="margin-bottom:32px;">Wise Business, Airwallex, Nium, and Revolut Business have proven there is strong, growing demand for SME cross-border payment infrastructure. None of them are specialists in AU→Africa for business use cases. That is the entry point.</p>
+
+          <div class="seg-list fade fd3">
+            <div class="seg">
+              <div class="seg-icon">A</div>
+              <div>
+                <div class="seg-name">Australian Recruiters &amp; Employers</div>
+                <div class="seg-desc">Agencies placing workers or managing remote contractors in Zimbabwe, Ghana, Kenya. Need weekly payroll payments with clean records. Currently using bank wires at 3–5% total cost. ZiMoney can undercut on price and outperform on speed.</div>
+              </div>
+            </div>
+            <div class="seg">
+              <div class="seg-icon">B</div>
+              <div>
+                <div class="seg-name">NGOs &amp; International Charities</div>
+                <div class="seg-desc">Disbursing grants and operational budgets to local partners across Africa. Need batch payments, spend categorisation by project code, and audit trails for board and donor reporting. High volume, compliance-aware customers who value reliability over rock-bottom pricing.</div>
+              </div>
+            </div>
+            <div class="seg">
+              <div class="seg-icon">C</div>
+              <div>
+                <div class="seg-name">Import/Export SMEs</div>
+                <div class="seg-desc">Australian businesses with African suppliers — agriculture, manufacturing, mining services. Need supplier payments with invoice references, FX efficiency, and reliable delivery timelines. Almost entirely served by expensive bank wires today.</div>
+              </div>
+            </div>
+            <div class="seg">
+              <div class="seg-icon">D</div>
+              <div>
+                <div class="seg-name">Platforms &amp; Digital Marketplaces</div>
+                <div class="seg-desc">Digital platforms that need embedded payouts to African creators, gig workers, or contractors. Need API access, not a consumer UI. ZiMoney's rails as infrastructure, not as a product — similar to how Nium is used by fintechs.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="b2b-roadmap-card fade fd2">
+          <div class="s-eyebrow" style="margin-bottom:16px;">B2B Staged Roadmap</div>
+          <div class="b2b-step">
+            <div class="b2b-step-n">1</div>
+            <div>
+              <div class="b2b-step-period">Months 0–3 · Discovery Only</div>
+              <div class="b2b-step-text">Interview 15–20 SMEs, NGOs, and platforms already operating in ZiMoney corridors. Map their payment pain points, volume sizes, compliance requirements, and what existing providers are failing to deliver. Validate the hypothesis before writing a single line of code. This phase costs nothing and prevents months of misdirected engineering.</div>
+            </div>
+          </div>
+          <div class="b2b-step">
+            <div class="b2b-step-n">2</div>
+            <div>
+              <div class="b2b-step-period">Months 3–9 · SME Outbound MVP</div>
+              <div class="b2b-step-text">Business profiles on the existing platform: higher transaction limits, enhanced reporting with CSV export, basic batch upload (inspired by Wise Business), and simple two-signatory approval workflows. Start with outbound AUD→Africa only — corridors where ZiMoney has existing depth. No new infrastructure required; just a business-facing product layer on existing rails.</div>
+            </div>
+          </div>
+          <div class="b2b-step">
+            <div class="b2b-step-n">3</div>
+            <div>
+              <div class="b2b-step-period">Months 9–18 · Accounts + API</div>
+              <div class="b2b-step-text">Business dashboard with payment categorisation, spend analytics, and multi-user access control. Simple multi-currency balance or sub-accounts for pre-funding (subject to AUSTRAC sign-off on licence scope). Developer API surface for embedded payouts — documented, stable, focused on AU→Africa. Nium's infrastructure model applied to ZiMoney's corridors.</div>
+            </div>
+          </div>
+
+          <div class="quote-block" style="margin-top:24px;margin-bottom:0;">
+            <p class="quote-text" style="font-size:0.88rem;">"<span>Always anchor B2B to AU→Africa corridors.</span> That's focus, not limitation — it's where ZiMoney has a genuine edge no generic B2B fintech can replicate quickly. The risk is trying to be Airwallex. The opportunity is being irreplaceable in a specific, valuable niche."</p>
+            <div class="quote-attr">B2B Strategic Frame</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="rule">
+
+    <!-- B2B Competitor comparison -->
+    <div class="pad-sm">
+      <div class="s-eyebrow fade">B2B Competitive Reference</div>
+      <h2 class="s-title fade fd1">What B2B leaders<br><i>have proven.</i></h2>
+      <p class="s-lead fade fd2">These players have validated demand and shaped expectations for business cross-border payments. ZiMoney doesn't need to replicate them — it needs to apply their best concepts to a focused AU→Africa corridor strategy.</p>
+
+      <div class="comp-table fade fd2" style="margin-top:32px;">
+        <div class="b2b-comp-head">
+          <div class="ch">Player</div>
+          <div class="ch">Core B2B Capability</div>
+          <div class="ch">What ZiMoney Can Learn</div>
+        </div>
+        <div class="b2b-comp-row">
+          <div class="cd" data-h="Player"><span class="cd-name">Wise Business</span><span class="cd-tag tag-a">Proven Model</span></div>
+          <div class="cd" data-h="Core B2B Capability">Multi-currency accounts. Mid-market rate. Batch payments up to 1,000 transfers. Role-based access. Invoice integrations. Used by 300K+ businesses globally.</div>
+          <div class="cd" data-h="What ZiMoney Can Learn">Batch payment UX: CSV upload with field mapping, validation preview, and confirmation. Role-based access design. Pricing model: volume tiers, not transaction-by-transaction negotiation.</div>
+        </div>
+        <div class="b2b-comp-row">
+          <div class="cd" data-h="Player"><span class="cd-name">Airwallex</span><span class="cd-tag tag-a">AU-Born Scaleup</span></div>
+          <div class="cd" data-h="Core B2B Capability">Global business accounts, local account details in 20+ currencies, 160+ local pay-in methods. Interbank FX rates. Heavily used by AU startups and SMEs for paying global contractors.</div>
+          <div class="cd" data-h="What ZiMoney Can Learn">Airwallex started with AU businesses paying Asia — adjacent to ZiMoney's opportunity. Their API developer experience and onboarding for business customers sets the quality bar. They do not serve AU→Africa meaningfully.</div>
+        </div>
+        <div class="b2b-comp-row">
+          <div class="cd" data-h="Player"><span class="cd-name">Nium</span><span class="cd-tag tag-b">Infrastructure Play</span></div>
+          <div class="cd" data-h="Core B2B Capability">B2B payments infrastructure — APIs, global licences, batch payouts, card issuing, embedded finance. Used by fintechs to power their own payment products. Not a consumer-facing brand.</div>
+          <div class="cd" data-h="What ZiMoney Can Learn">The API-as-product model. ZiMoney's corridors as infrastructure that other platforms can embed. Developer documentation quality. Partner onboarding model. This is Phase 3 — not Day 1.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PANEL 6: THE PM
+═══════════════════════════════════════════ -->
+<div class="panel" id="panel-pm">
+  <div class="wrap">
+    <div class="panel-hero">
+      <div class="panel-hero-orb orb-gold"></div>
+      <div class="s-eyebrow fade">The Product Manager</div>
+      <h1 class="s-title fade fd1">Why this plan<br><i>will actually ship.</i></h1>
+      <p class="s-lead fade fd2">Strategy without execution is fiction. What ZiMoney needs is someone who has operated inside the same regulated, integration-heavy, compliance-constrained environment — and has shipped in it.</p>
+    </div>
+
+    <div class="pad-sm">
+      <div class="pm-grid">
+        <div>
+          <div class="pm-name fade">Subarshan<br>Thiyagarajah</div>
+          <div class="pm-role fade fd1">IT Project Manager · Delivery Manager · Fintech Product</div>
+          <p class="pm-bio fade fd2">
+            8+ years delivering technology products across healthcare IT, fintech, and digital transformation. I've built and shipped regulated, integration-heavy products from requirement through to live release — including a remittance product that directly parallels ZiMoney's technical and compliance environment.<br><br>
+            The differentiation: I don't operate as a pure strategist. I operate as the person who owns the problem from discovery to delivery — writing the PRD, managing the sprint, coordinating with the compliance team, managing the offshore development partner, and reviewing the metrics post-launch. For an 11–50 person fintech, that is not a bonus. It is the role.
+          </p>
+
+          <div class="cred-list fade fd3">
+            <div class="cred">
+              <div class="cred-marker">i</div>
+              <div>
+                <div class="cred-name">SpotOn Money — B2B Remittance Product</div>
+                <div class="cred-detail">Delivered a B2B cross-border payment product (UK→India/Sri Lanka). Operated inside the compliance-first product environment, managed payout integration complexity, and designed around KYC/AML constraints. The closest existing credential to ZiMoney's world — done on the B2B side, which is Phase 3 of this roadmap.</div>
+              </div>
+            </div>
+            <div class="cred">
+              <div class="cred-marker">ii</div>
+              <div>
+                <div class="cred-name">Regulated Product Delivery — Healthcare IT</div>
+                <div class="cred-detail">Delivered audit-heavy, regulated product roadmaps at Axiata Digital Labs, LSEG, and Dedalus. Regulated environments are not a constraint I work around — they are a capability I have built over 8 years of shipping in them.</div>
+              </div>
+            </div>
+            <div class="cred">
+              <div class="cred-marker">iii</div>
+              <div>
+                <div class="cred-name">10QBIT Technologies — AI &amp; Product</div>
+                <div class="cred-detail">Currently running an AI workflow and digital solutions business. Actively building and shipping products with modern stacks. Not a PM who only operates in legacy enterprise environments.</div>
+              </div>
+            </div>
+            <div class="cred">
+              <div class="cred-marker">iv</div>
+              <div>
+                <div class="cred-name">Offshore Development Team Management</div>
+                <div class="cred-detail">Direct experience managing offshore development teams across time zones with structured delivery ceremonies and documentation standards. For ZiMoney's payout partner integrations and corridor-specific builds — this is not a learning curve.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="vp-list fade fd1">
+            <div class="vp">
+              <div class="vp-header">
+                <span class="vp-marker">01</span>
+                <div class="vp-title">Strategy and execution — not one or the other</div>
+              </div>
+              <p class="vp-body">For an early-stage fintech, a PM who can write the vision AND manage the sprint AND coordinate compliance is significantly more valuable than a pure strategist who hands off a deck. I own the problem from discovery to go-live. The roadmap above is not aspirational — it is how I work, structured the same way I have structured delivery before.</p>
+            </div>
+            <div class="vp">
+              <div class="vp-header">
+                <span class="vp-marker">02</span>
+                <div class="vp-title">Compliance as a product capability, not a constraint</div>
+              </div>
+              <p class="vp-body">Most product people treat KYC/AML as the thing that slows features down. In regulated fintech, it is the product. I have designed onboarding flows that satisfy regulatory requirements without destroying conversion — because I understand both sides of that trade-off. I will not propose a feature that gets blocked by the compliance team six months after engineering has built it.</p>
+            </div>
+            <div class="vp">
+              <div class="vp-header">
+                <span class="vp-marker">03</span>
+                <div class="vp-title">Corridor P&L thinking from Day 1</div>
+              </div>
+              <p class="vp-body">Volume. Conversion. Failure rates. Delivery times. Payout partner reliability. Margin per transaction. I will set up corridor-level scorecards in the first month — monthly reviews against data, not gut feel. This is how you build a remittance product that compounds in quality over time, rather than reacting to the loudest customer complaint.</p>
+            </div>
+            <div class="vp">
+              <div class="vp-header">
+                <span class="vp-marker">04</span>
+                <div class="vp-title">Every initiative ships with metrics and a review checkpoint</div>
+              </div>
+              <p class="vp-body">No feature ships without a defined success metric and a 30-day review. Fortnightly product funnel reviews. Monthly corridor scorecards. Quarterly roadmap recalibration against what the data is actually showing. This operating rhythm is what separates shipping features from building a product that learns and improves.</p>
+            </div>
+          </div>
+
+          <div class="ninety-days fade fd2">
+            <div class="ninety-title">What the first 90 days look like</div>
+            <div class="ninety-sub">If I join ZiMoney</div>
+            <ul class="ninety-list">
+              <li>Weeks 1–2: Deep product audit — funnel analysis, corridor data review, competitive gap mapping, compliance framework review, and stakeholder interviews</li>
+              <li>Weeks 3–4: Deliver a prioritised backlog with scoring and a refined Phase 1 plan, aligned with engineering capacity and compliance constraints</li>
+              <li>Month 2: Ship the first Phase 1 items — recipient notifications, pricing transparency improvements, and rate watch MVP</li>
+              <li>Month 3: First corridor scorecard review with data. Corridor selection for Phase 2 based on real numbers, not assumptions. Community Circle pilot in one corridor.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="rule">
+
+    <div class="closing">
+      <div class="closing-title fade">
+        "ZiMoney has already built the hard part. The next chapter is about <span>going deep, not wide</span> — owning corridors that matter, making the recipient as important as the sender, and building the data flywheel that compounds with every transaction."
+      </div>
+      <div class="closing-attr fade fd1">Prepared by Subarshan Thiyagarajah &nbsp;·&nbsp; May 2026 &nbsp;·&nbsp; Confidential</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ── TAB SWITCHING ──────────────────────────
+const tabs = document.querySelectorAll('.tab-btn');
+const panels = document.querySelectorAll('.panel');
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    const target = tab.dataset.panel;
+
+    // Update tab states
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+
+    // Update panel states
+    panels.forEach(p => p.classList.remove('active'));
+    const panel = document.getElementById('panel-' + target);
+    panel.classList.add('active');
+
+    // Scroll to top
+    window.scrollTo({ top: 0, behavior: 'instant' });
+
+    // Trigger fade-in for new panel
+    setTimeout(() => triggerFades(panel), 50);
+  });
+});
+
+// ── FADE-IN OBSERVER ───────────────────────
+function triggerFades(context) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+  context.querySelectorAll('.fade').forEach(el => {
+    observer.observe(el);
+  });
+}
+
+// Initial panel
+triggerFades(document.getElementById('panel-overview'));
+
+// ── SCROLL: RE-OBSERVE NEW PANELS ──────────
+// (handled per-tab above)
+
+// ── ACTIVE TAB SCROLL INTO VIEW ON MOBILE ──
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  });
+});
+</script>
+</body>
+</html>
